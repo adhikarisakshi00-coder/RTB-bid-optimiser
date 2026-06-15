@@ -30,7 +30,7 @@ logger = logging.getLogger(__name__)
 class CTRNet(nn.Module):
     def __init__(self, input_dim: int = len(FEATURE_COLS)) -> None:
         super().__init__()
-        self.network = nn.Sequential(
+        self.net = nn.Sequential(
             nn.Linear(input_dim, CTR_HIDDEN_1),
             nn.ReLU(),
             nn.Dropout(CTR_DROPOUT_1),
@@ -42,7 +42,7 @@ class CTRNet(nn.Module):
         )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.network(x)
+        return self.net(x)
 
     def predict_proba(self, x: torch.Tensor) -> np.ndarray:
         self.eval()

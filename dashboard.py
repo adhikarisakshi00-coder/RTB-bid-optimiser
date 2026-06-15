@@ -39,7 +39,6 @@ def _improvement(rl: EvalResult, base: EvalResult) -> float:
 def _cost_per_click(result: EvalResult) -> float:
     return DEFAULT_BUDGET / max(result.total_clicks, 1)
 def _sample_chart_data(rl: EvalResult, base: EvalResult) -> dict:
-    """Downsample click/budget lists to CHART_SAMPLE_POINTS."""
     def sample(lst: List) -> List:
         step = max(1, len(lst) // CHART_SAMPLE_POINTS)
         return lst[::step]
